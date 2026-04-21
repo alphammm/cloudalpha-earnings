@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudAlpha Tech Earnings Calandar · 2026 Q2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a1930;            /* deep Lazard navy */
+  --bg-2: #0e2040;          /* panel navy */
+  --bg-3: #15294d;          /* card navy */
+  --border: #1f3a66;
+  --text: #f0e6cf;          /* warm ivory */
+  --text-dim: #b9a97a;      /* muted gold */
+  --text-mute: #6b7a99;
+  --navy: #0a1930;
+  --navy-light: #1f3a66;
+  --gold: #b8860b;          /* dark goldenrod */
+  --gold-bright: #c9a961;   /* antique gold */
+  --gold-dim: #8a6608;
+  --cyan: #c9a961;          /* alias: gold = primary accent */
+  --cyan-dim: #8a6608;
+  --green: #7a8a5c;         /* muted olive-gold */
+  --red: #a63a3a;           /* burgundy */
+  --amber: #c9a961;
+  --purple: #6b7a99;        /* slate */
+  --pink: #a63a3a;
+  --blue: #4a6fa5;          /* Lazard mid-blue */
+}
+body {
+  font-family: "EB Garamond", "Garamond", "Adobe Garamond Pro", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+  font-feature-settings: "liga", "onum";
+}
+.mono { font-family: "EB Garamond", "Garamond", Georgia, serif; font-variant-numeric: oldstyle-nums tabular-nums; letter-spacing: 0.02em; }
+
+/* Header */
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 50;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-logo {
+  width: 34px; height: 34px; border-radius: 3px;
+  background: linear-gradient(135deg, var(--navy-light), var(--gold));
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 18px; color: var(--bg);
+  font-family: "Cormorant Garamond", Garamond, serif;
+  letter-spacing: 0.02em;
+}
+.brand-title { font-size: 30px; font-weight: 600; color: var(--gold-bright); letter-spacing: 0.02em; font-family: "Cormorant Garamond", Garamond, serif; line-height: 1.1; }
+.brand-sub { font-size: 13px; color: var(--text-dim); font-style: italic; margin-top: 2px; }
+
+.header-stats { display: flex; gap: 24px; font-size: 12px; }
+.stat { display: flex; flex-direction: column; align-items: flex-end; }
+.stat-val { font-weight: 600; font-size: 20px; color: var(--gold-bright); font-family: "Cormorant Garamond", Garamond, serif; }
+.stat-label { color: var(--text-mute); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; font-style: italic; }
+
+.header-actions { display: flex; gap: 10px; }
+button, .btn {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+  transition: all 0.15s;
+}
+button:hover, .btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+.btn-primary { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 600; }
+.btn-primary:hover { background: var(--gold-bright); color: var(--bg); border-color: var(--gold-bright); }
+.btn-danger:hover { border-color: var(--red); color: var(--red); }
+
+/* Layout */
+.container { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 60px); }
+aside {
+  border-right: 1px solid var(--border);
+  background: var(--bg-2);
+  padding: 16px;
+  overflow-y: auto;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+}
+main { padding: 16px 24px; overflow-x: auto; }
+
+/* Filters */
+.filter-group { margin-bottom: 18px; }
+.filter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  font-style: italic;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+}
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 4px 10px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.02em;
+}
+.chip:hover { border-color: var(--gold); color: var(--gold-bright); }
+.chip.active { background: var(--gold); color: var(--bg); border-color: var(--gold); font-weight: 600; }
+.chip-count { opacity: 0.65; font-size: 11px; font-style: italic; }
+.chip.active .chip-count { opacity: 0.85; }
+
+.input, select {
+  width: 100%;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.input:focus, select:focus { border-color: var(--gold); outline: none; }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.toolbar .search { flex: 1; min-width: 200px; max-width: 340px; }
+.view-switch { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.view-switch button {
+  border: none;
+  border-radius: 0;
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+}
+.view-switch button:last-child { border-right: none; }
+.view-switch button.active { background: var(--gold); color: var(--bg); font-weight: 600; }
+
+/* Table */
+.table-wrap { background: var(--bg-2); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  background: var(--bg-3);
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold-bright);
+  border-bottom: 1px solid var(--gold-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  font-style: italic;
+}
+th:hover { color: var(--gold); }
+th.sort-asc::after { content: " ↑"; color: var(--gold); font-style: normal; }
+th.sort-desc::after { content: " ↓"; color: var(--gold); font-style: normal; }
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+tr:hover td { background: rgba(201, 169, 97, 0.05); }
+tr.watched td { background: rgba(201, 169, 97, 0.08); }
+
+.ticker { font-family: "Cormorant Garamond", Garamond, serif; font-weight: 700; color: var(--gold-bright); font-size: 14px; letter-spacing: 0.04em; }
+.company { font-weight: 500; font-size: 14px; }
+.date-main { font-weight: 600; font-size: 14px; color: var(--text); }
+.date-sub { color: var(--text-mute); font-size: 11px; font-style: italic; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-style: italic;
+}
+.badge-ER { background: rgba(201, 169, 97, 0.15); color: var(--gold-bright); border: 1px solid rgba(201, 169, 97, 0.4); }
+.badge-EC { background: rgba(74, 111, 165, 0.2); color: #7fa3d4; border: 1px solid rgba(74, 111, 165, 0.5); }
+.badge-C { background: rgba(201, 169, 97, 0.2); color: var(--gold-bright); border: 1px solid rgba(201, 169, 97, 0.5); }
+.badge-T { background: rgba(184, 134, 11, 0.12); color: var(--gold); border: 1px solid rgba(184, 134, 11, 0.4); }
+.badge-E { background: rgba(107, 122, 153, 0.15); color: var(--text-mute); border: 1px solid rgba(107, 122, 153, 0.3); }
+
+/* L1 Compute — deepest gold */
+.sector-Semi-Equipment, .sector-Semi-Logic, .sector-Semi-Memory, .sector-Semi-Foundry, .sector-Semi-Analog {
+  background: rgba(201, 169, 97, 0.14); color: var(--gold-bright); border: 1px solid rgba(201, 169, 97, 0.4);
+}
+/* L2 Infra — mid gold */
+.sector-Networking-Optical, .sector-Server-Hardware, .sector-Power-DataCenter {
+  background: rgba(184, 134, 11, 0.12); color: var(--gold); border: 1px solid rgba(184, 134, 11, 0.4);
+}
+/* L3 Platform — lazard blue */
+.sector-Cloud-Hyperscaler, .sector-AI-Software, .sector-Cybersecurity {
+  background: rgba(74, 111, 165, 0.18); color: #8ab3dc; border: 1px solid rgba(74, 111, 165, 0.5);
+}
+/* L4 Apps — light blue */
+.sector-Enterprise-SaaS, .sector-Consumer-Internet, .sector-Media-Gaming, .sector-Fintech-Crypto {
+  background: rgba(74, 111, 165, 0.12); color: #7fa3d4; border: 1px solid rgba(74, 111, 165, 0.35);
+}
+/* L5 Edge — olive */
+.sector-EV-Autonomous, .sector-Robotics-Industrial, .sector-Consumer-Electronics {
+  background: rgba(122, 138, 92, 0.14); color: #b0bd8e; border: 1px solid rgba(122, 138, 92, 0.35);
+}
+/* Non-AI — muted */
+.sector-Auto-Traditional, .sector-Financial, .sector-Energy, .sector-Renewables-Battery,
+.sector-Healthcare, .sector-Consumer-Goods, .sector-Industrial-Aerospace, .sector-Materials,
+.sector-Real-Estate, .sector-Telecom, .sector-Other {
+  background: rgba(107, 122, 153, 0.1); color: var(--text-mute); border: 1px solid rgba(107, 122, 153, 0.25);
+}
+
+.tag {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 2px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-right: 3px;
+  font-style: italic;
+}
+.tag-user { background: rgba(201, 169, 97, 0.1); color: var(--gold-bright); border-color: rgba(201, 169, 97, 0.35); }
+
+.actions-cell { display: flex; gap: 4px; }
+.icon-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-dim);
+}
+.icon-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+.icon-btn.star.active { color: var(--gold-bright); }
+
+/* Calendar view */
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+.cal-head {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--gold-dim);
+  font-style: italic;
+}
+.cal-day {
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px;
+  min-height: 110px;
+  overflow: hidden;
+  position: relative;
+}
+.cal-day.today { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.cal-day.other-month { opacity: 0.3; }
+.cal-date-num { font-size: 13px; font-weight: 600; color: var(--text-dim); margin-bottom: 4px; font-family: "Cormorant Garamond", Garamond, serif; }
+.cal-day.today .cal-date-num { color: var(--gold-bright); }
+.cal-event {
+  font-size: 12px;
+  padding: 2px 6px;
+  margin-bottom: 2px;
+  border-radius: 2px;
+  background: rgba(201, 169, 97, 0.1);
+  color: var(--gold-bright);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 2px solid var(--gold);
+  letter-spacing: 0.02em;
+}
+.cal-event.EC { background: rgba(74, 111, 165, 0.12); color: #7fa3d4; border-left-color: var(--blue); }
+.cal-event.watched { background: rgba(201, 169, 97, 0.2); color: var(--gold-bright); border-left-color: var(--gold-bright); font-weight: 600; }
+.cal-more {
+  font-size: 11px;
+  color: var(--text-mute);
+  cursor: pointer;
+  margin-top: 2px;
+  font-style: italic;
+}
+.cal-nav { display: flex; align-items: center; gap: 8px; }
+.cal-month { font-size: 18px; font-weight: 600; min-width: 160px; text-align: center; color: var(--gold-bright); font-family: "Cormorant Garamond", Garamond, serif; letter-spacing: 0.03em; }
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: var(--bg-2);
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  padding: 24px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.modal-title { font-size: 22px; font-weight: 600; color: var(--gold-bright); font-family: "Cormorant Garamond", Garamond, serif; letter-spacing: 0.02em; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-full { grid-column: 1 / -1; }
+.form-group { display: flex; flex-direction: column; gap: 4px; }
+.form-group label { font-size: 11px; color: var(--gold-bright); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-style: italic; }
+.form-group textarea { min-height: 60px; resize: vertical; }
+.modal-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* Detail panel */
+.detail-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 12px; }
+.detail-row:last-child { border: none; }
+.detail-label { color: var(--gold-bright); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-style: italic; }
+.detail-val { word-break: break-word; }
+.detail-val a { color: var(--gold-bright); text-decoration: none; border-bottom: 1px dotted var(--gold-dim); }
+.detail-val a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+.empty { text-align: center; padding: 60px 20px; color: var(--text-mute); }
+.empty-icon { font-size: 32px; margin-bottom: 8px; opacity: 0.5; }
+
+.toast {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  background: var(--bg-3);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 10px 18px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0; transform: translateY(10px);
+  transition: all 0.2s;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .container { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  .header-stats { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div>
+      <div class="brand-title">CloudAlpha Tech Earnings Calandar</div>
+      <div class="brand-sub mono" id="dateRange">Apr – Jun 2026 · Q2</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat"><div class="stat-val" id="stTotal">0</div><div class="stat-label">Total</div></div>
+    <div class="stat"><div class="stat-val" id="stTech">0</div><div class="stat-label">AI Chain</div></div>
+    <div class="stat"><div class="stat-val" id="stWatched">0</div><div class="stat-label">Watched</div></div>
+    <div class="stat"><div class="stat-val" id="stUpcoming">0</div><div class="stat-label">Upcoming</div></div>
+  </div>
+  <div class="header-actions">
+    <button id="btnAdd" class="btn-primary">+ Add Event</button>
+    <button id="btnExport">Export</button>
+    <button id="btnReset" class="btn-danger">Reset</button>
+  </div>
+</header>
+
+<div class="container">
+  <aside>
+    <div class="filter-group">
+      <div class="filter-label">Quick Filters</div>
+      <div class="filter-chips">
+        <span class="chip" data-quick="upcoming">⏰ Upcoming</span>
+        <span class="chip" data-quick="watched">⭐ Watched</span>
+        <span class="chip" data-quick="thisweek">This Week</span>
+        <span class="chip" data-quick="megacap">Mega Cap</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">AI Value Chain Layer</div>
+      <div class="filter-chips" id="layerFilters"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Sector</div>
+      <div class="filter-chips" id="sectorFilters"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Region</div>
+      <div class="filter-chips" id="regionFilters"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Event Type</div>
+      <div class="filter-chips">
+        <span class="chip" data-event="ER">ER · Release</span>
+        <span class="chip" data-event="EC">EC · Call</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Date Status</div>
+      <div class="filter-chips">
+        <span class="chip" data-status="C">Confirmed</span>
+        <span class="chip" data-status="T">Tentative</span>
+        <span class="chip" data-status="E">Estimated</span>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Date Range</div>
+      <input type="date" id="dateFrom" class="input" style="margin-bottom:6px;">
+      <input type="date" id="dateTo" class="input">
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-label">Custom Tags</div>
+      <div class="filter-chips" id="tagFilters"></div>
+    </div>
+
+    <button id="btnClear" style="width:100%; margin-top:8px;">Clear All Filters</button>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <input type="text" class="input search" id="search" placeholder="🔍 Search company, ticker, description...">
+      <select id="sortBy" style="width:auto;">
+        <option value="date-asc">Sort: Date ↑</option>
+        <option value="date-desc">Date ↓</option>
+        <option value="name-asc">Name A-Z</option>
+        <option value="ticker-asc">Ticker A-Z</option>
+        <option value="sector-asc">Sector</option>
+      </select>
+      <div class="view-switch">
+        <button data-view="list" class="active">📋 List</button>
+        <button data-view="calendar">📅 Calendar</button>
+      </div>
+      <div class="cal-nav" id="calNav" style="display:none;">
+        <button id="calPrev">←</button>
+        <span class="cal-month" id="calMonth"></span>
+        <button id="calNext">→</button>
+        <button id="calToday">Today</button>
+      </div>
+    </div>
+
+    <div id="listView">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="date">Date</th>
+              <th>Time</th>
+              <th data-sort="ticker">Ticker</th>
+              <th data-sort="name">Company</th>
+              <th data-sort="sector">Sector</th>
+              <th>Region</th>
+              <th>Event</th>
+              <th>Status</th>
+              <th>Period</th>
+              <th>Tags</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="eventsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="emptyState" style="display:none;">
+        <div class="empty-icon">📭</div>
+        <div>No events match your filters</div>
+      </div>
+    </div>
+
+    <div id="calendarView" style="display:none;">
+      <div class="calendar" id="calGrid"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Add/Edit modal -->
+<div class="modal-bg" id="modalEdit">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Add Event</div>
+      <button id="modalClose">×</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group form-full">
+        <label>Company Name *</label>
+        <input type="text" class="input" id="fName">
+      </div>
+      <div class="form-group">
+        <label>Ticker *</label>
+        <input type="text" class="input" id="fTicker" placeholder="e.g. AAPL US">
+      </div>
+      <div class="form-group">
+        <label>Sector (AI Value Chain)</label>
+        <select id="fSector">
+          <optgroup label="L1 — Compute Substrate">
+            <option>Semi-Equipment</option><option>Semi-Logic</option><option>Semi-Memory</option>
+            <option>Semi-Foundry</option><option>Semi-Analog</option>
+          </optgroup>
+          <optgroup label="L2 — Infrastructure">
+            <option>Networking-Optical</option><option>Server-Hardware</option><option>Power-DataCenter</option>
+          </optgroup>
+          <optgroup label="L3 — Platform">
+            <option>Cloud-Hyperscaler</option><option>AI-Software</option><option>Cybersecurity</option>
+          </optgroup>
+          <optgroup label="L4 — Applications">
+            <option>Enterprise-SaaS</option><option>Consumer-Internet</option>
+            <option>Media-Gaming</option><option>Fintech-Crypto</option>
+          </optgroup>
+          <optgroup label="L5 — Edge / Physical AI">
+            <option>EV-Autonomous</option><option>Robotics-Industrial</option><option>Consumer-Electronics</option>
+          </optgroup>
+          <optgroup label="Non-AI">
+            <option>Auto-Traditional</option><option>Financial</option><option>Energy</option>
+            <option>Renewables-Battery</option><option>Healthcare</option><option>Consumer-Goods</option>
+            <option>Industrial-Aerospace</option><option>Materials</option><option>Telecom</option>
+            <option>Real-Estate</option><option>Other</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date *</label>
+        <input type="date" class="input" id="fDate">
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="text" class="input" id="fTime" placeholder="e.g. Aft-mkt, 16:00">
+      </div>
+      <div class="form-group">
+        <label>Event Type</label>
+        <select id="fEvent"><option value="ER">ER · Earnings Release</option><option value="EC">EC · Earnings Call</option></select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="fStatus"><option value="C">Confirmed</option><option value="T">Tentative</option><option value="E">Estimated</option></select>
+      </div>
+      <div class="form-group">
+        <label>Period</label>
+        <input type="text" class="input" id="fPeriod" placeholder="e.g. Q1 26">
+      </div>
+      <div class="form-group">
+        <label>Region</label>
+        <select id="fRegion"><option>US</option><option>CN</option><option>HK</option><option>TW</option><option>JP</option><option>KR</option><option>EU</option><option>CA</option><option>AU</option><option>Other</option></select>
+      </div>
+      <div class="form-group form-full">
+        <label>Webcast URL</label>
+        <input type="text" class="input" id="fWebcast">
+      </div>
+      <div class="form-group form-full">
+        <label>Description</label>
+        <input type="text" class="input" id="fDesc">
+      </div>
+      <div class="form-group form-full">
+        <label>Tags (comma-separated)</label>
+        <input type="text" class="input" id="fTags" placeholder="e.g. AI, priority, watchlist-1">
+      </div>
+      <div class="form-group form-full">
+        <label>Notes</label>
+        <textarea class="input" id="fNotes"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalSave" class="btn-primary">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal -->
+<div class="modal-bg" id="modalDetail">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="detailTitle"></div>
+      <button id="detailClose">×</button>
+    </div>
+    <div id="detailBody"></div>
+    <div class="modal-foot">
+      <button id="detailWatch">⭐ Watch</button>
+      <button id="detailEdit">Edit</button>
+      <button id="detailDelete" class="btn-danger">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+// ================= State =================
+const LS_KEY = 'techEarnings.v2';
+const state = {
+  events: [],
+  filters: {
+    search: '',
+    sectors: new Set(),
+    layers: new Set(),
+    regions: new Set(),
+    events: new Set(),
+    statuses: new Set(),
+    tags: new Set(),
+    quick: null,
+    dateFrom: '',
+    dateTo: '',
+  },
+  view: 'list',
+  sort: { key: 'date', dir: 'asc' },
+  calDate: new Date(2026, 3, 1),
+  editingId: null,
+  currentDetailId: null,
+};
+
+const TODAY = new Date('2026-04-21');
+
+// ================= Storage =================
+function loadState() {
+  const saved = localStorage.getItem(LS_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state.events = parsed.events || [];
+      return;
+    } catch (e) {}
+  }
+  // First load: use seed
+  state.events = (window.SEED_EVENTS || []).map(e => ({...e}));
+  saveState();
+}
+function saveState() {
+  localStorage.setItem(LS_KEY, JSON.stringify({ events: state.events }));
+}
+
+// ================= Helpers =================
+function fmtDate(iso) {
+  if (!iso) return '--';
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: '2-digit' });
+}
+function fmtWeekday(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('en-US', { weekday: 'short' });
+}
+function ymd(d) {
+  return d.toISOString().slice(0,10);
+}
+function uid() { return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ================= Filtering =================
+function filtered() {
+  const f = state.filters;
+  let out = state.events.filter(e => {
+    if (f.search) {
+      const s = f.search.toLowerCase();
+      const hay = `${e.name||''} ${e.ticker||''} ${e.description||''} ${(e.tags||[]).join(' ')}`.toLowerCase();
+      if (!hay.includes(s)) return false;
+    }
+    if (f.sectors.size && !f.sectors.has(e.sector)) return false;
+    if (f.layers.size && !f.layers.has(e.layer)) return false;
+    if (f.regions.size && !f.regions.has(e.region)) return false;
+    if (f.events.size && !f.events.has(e.eventType)) return false;
+    if (f.statuses.size && !f.statuses.has(e.dateType)) return false;
+    if (f.tags.size && !(e.tags || []).some(t => f.tags.has(t))) return false;
+    if (f.dateFrom && e.date && e.date.slice(0,10) < f.dateFrom) return false;
+    if (f.dateTo && e.date && e.date.slice(0,10) > f.dateTo) return false;
+
+    if (f.quick === 'upcoming' && (!e.date || new Date(e.date) < TODAY)) return false;
+    if (f.quick === 'watched' && !e.watched) return false;
+    if (f.quick === 'thisweek') {
+      if (!e.date) return false;
+      const d = new Date(e.date);
+      const wkStart = new Date(TODAY); wkStart.setDate(TODAY.getDate() - TODAY.getDay());
+      const wkEnd = new Date(wkStart); wkEnd.setDate(wkStart.getDate() + 7);
+      if (d < wkStart || d >= wkEnd) return false;
+    }
+    if (f.quick === 'megacap') {
+      const MEGA = ['NVDA','AAPL','MSFT','GOOGL','GOOG','META','AMZN','TSLA','NFLX','AVGO','ORCL','ASML','TSMC','2330'];
+      const tk = (e.ticker||'').toUpperCase();
+      if (!MEGA.some(m => tk.includes(m))) return false;
+    }
+    return true;
+  });
+
+  const { key, dir } = state.sort;
+  out.sort((a,b) => {
+    let av = a[key] || '', bv = b[key] || '';
+    if (key === 'date') { av = a.date || ''; bv = b.date || ''; }
+    return (av < bv ? -1 : av > bv ? 1 : 0) * (dir === 'asc' ? 1 : -1);
+  });
+  return out;
+}
+
+// ================= Render: Sidebar =================
+function renderSidebar() {
+  const sectorCounts = {}, regionCounts = {}, tagCounts = {}, layerCounts = {};
+  for (const e of state.events) {
+    sectorCounts[e.sector] = (sectorCounts[e.sector]||0) + 1;
+    regionCounts[e.region] = (regionCounts[e.region]||0) + 1;
+    layerCounts[e.layer || 'Non-AI'] = (layerCounts[e.layer || 'Non-AI']||0) + 1;
+    for (const t of (e.tags||[])) tagCounts[t] = (tagCounts[t]||0) + 1;
+  }
+
+  const renderChips = (el, counts, selSet, key) => {
+    el.innerHTML = '';
+    Object.entries(counts).sort((a,b) => b[1]-a[1]).forEach(([val, n]) => {
+      const c = document.createElement('span');
+      c.className = 'chip' + (selSet.has(val) ? ' active' : '');
+      c.innerHTML = `${val} <span class="chip-count">${n}</span>`;
+      c.onclick = () => {
+        if (selSet.has(val)) selSet.delete(val); else selSet.add(val);
+        render();
+      };
+      el.appendChild(c);
+    });
+  };
+
+  // Layer — preserve custom ordering
+  const LAYER_ORDER = ['L1 Compute','L2 Infra','L3 Platform','L4 Apps','L5 Edge','Non-AI'];
+  const layerEl = document.getElementById('layerFilters');
+  layerEl.innerHTML = '';
+  LAYER_ORDER.forEach(val => {
+    if (!layerCounts[val]) return;
+    const c = document.createElement('span');
+    c.className = 'chip' + (state.filters.layers.has(val) ? ' active' : '');
+    c.innerHTML = `${val} <span class="chip-count">${layerCounts[val]}</span>`;
+    c.onclick = () => {
+      if (state.filters.layers.has(val)) state.filters.layers.delete(val);
+      else state.filters.layers.add(val);
+      render();
+    };
+    layerEl.appendChild(c);
+  });
+
+  renderChips(document.getElementById('sectorFilters'), sectorCounts, state.filters.sectors);
+  renderChips(document.getElementById('regionFilters'), regionCounts, state.filters.regions);
+
+  const tagEl = document.getElementById('tagFilters');
+  tagEl.innerHTML = '';
+  if (Object.keys(tagCounts).length === 0) {
+    tagEl.innerHTML = '<span style="font-size:10px;color:var(--text-mute)">No tags yet. Add via edit.</span>';
+  } else {
+    renderChips(tagEl, tagCounts, state.filters.tags);
+  }
+
+  // reflect active chips in static sets (event / status / quick)
+  document.querySelectorAll('[data-event]').forEach(el => {
+    el.classList.toggle('active', state.filters.events.has(el.dataset.event));
+  });
+  document.querySelectorAll('[data-status]').forEach(el => {
+    el.classList.toggle('active', state.filters.statuses.has(el.dataset.status));
+  });
+  document.querySelectorAll('[data-quick]').forEach(el => {
+    el.classList.toggle('active', state.filters.quick === el.dataset.quick);
+  });
+}
+
+// ================= Render: Stats =================
+function renderStats() {
+  const all = state.events;
+  document.getElementById('stTotal').textContent = all.length;
+  document.getElementById('stTech').textContent = all.filter(e => e.layer && e.layer !== 'Non-AI').length;
+  document.getElementById('stWatched').textContent = all.filter(e => e.watched).length;
+  document.getElementById('stUpcoming').textContent = all.filter(e => e.date && new Date(e.date) >= TODAY).length;
+}
+
+// ================= Render: List =================
+function renderList() {
+  const list = filtered();
+  const body = document.getElementById('eventsBody');
+  body.innerHTML = '';
+  document.getElementById('emptyState').style.display = list.length ? 'none' : 'block';
+
+  for (const e of list) {
+    const tr = document.createElement('tr');
+    if (e.watched) tr.classList.add('watched');
+    tr.innerHTML = `
+      <td>
+        <div class="date-main">${fmtDate(e.date)}</div>
+        <div class="date-sub">${fmtWeekday(e.date)}</div>
+      </td>
+      <td class="mono" style="font-size:11px;color:var(--text-dim)">${e.time || '--'}</td>
+      <td><span class="ticker">${e.ticker||''}</span></td>
+      <td class="company">${e.name||''}</td>
+      <td><span class="badge sector-${(e.sector||'Other').replace(' ','.')}">${e.sector||''}</span></td>
+      <td><span class="mono" style="font-size:10px;color:var(--text-dim)">${e.region||''}</span></td>
+      <td><span class="badge badge-${e.eventType}">${e.eventType||''}</span></td>
+      <td>${e.dateType ? `<span class="badge badge-${e.dateType}">${({C:'Confirmed',T:'Tentative',E:'Estimated'})[e.dateType]||e.dateType}</span>` : ''}</td>
+      <td class="mono" style="font-size:11px">${e.period||''}</td>
+      <td>${(e.tags||[]).map(t => `<span class="tag tag-user">${t}</span>`).join('')}</td>
+      <td class="actions-cell">
+        <button class="icon-btn star ${e.watched?'active':''}" data-act="watch" data-id="${e.id}" title="Watch">${e.watched?'★':'☆'}</button>
+        <button class="icon-btn" data-act="view" data-id="${e.id}" title="Details">👁</button>
+        <button class="icon-btn" data-act="edit" data-id="${e.id}" title="Edit">✎</button>
+        <button class="icon-btn" data-act="delete" data-id="${e.id}" title="Delete">🗑</button>
+      </td>
+    `;
+    body.appendChild(tr);
+  }
+
+  body.querySelectorAll('[data-act]').forEach(b => {
+    b.onclick = (ev) => {
+      ev.stopPropagation();
+      const { act, id } = b.dataset;
+      const e = state.events.find(x => x.id === id);
+      if (!e) return;
+      if (act === 'watch') { e.watched = !e.watched; saveState(); render(); toast(e.watched?'Added to watch':'Removed from watch'); }
+      else if (act === 'view') openDetail(id);
+      else if (act === 'edit') openEdit(id);
+      else if (act === 'delete') { if (confirm(`Delete ${e.name}?`)) { state.events = state.events.filter(x => x.id !== id); saveState(); render(); toast('Deleted'); } }
+    };
+  });
+
+  // Click row to view detail
+  body.querySelectorAll('tr').forEach((tr, i) => {
+    tr.onclick = () => openDetail(list[i].id);
+  });
+
+  // Sort indicators
+  document.querySelectorAll('th[data-sort]').forEach(th => {
+    th.classList.remove('sort-asc','sort-desc');
+    if (th.dataset.sort === state.sort.key) {
+      th.classList.add(state.sort.dir === 'asc' ? 'sort-asc' : 'sort-desc');
+    }
+  });
+}
+
+// ================= Render: Calendar =================
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  const heads = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  heads.forEach(h => { const d = document.createElement('div'); d.className = 'cal-head'; d.textContent = h; grid.appendChild(d); });
+
+  const cur = state.calDate;
+  const first = new Date(cur.getFullYear(), cur.getMonth(), 1);
+  const startOffset = first.getDay();
+  const daysInMonth = new Date(cur.getFullYear(), cur.getMonth()+1, 0).getDate();
+
+  document.getElementById('calMonth').textContent = cur.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+  const list = filtered();
+  const byDay = {};
+  for (const e of list) {
+    if (!e.date) continue;
+    const k = e.date.slice(0,10);
+    (byDay[k] = byDay[k] || []).push(e);
+  }
+
+  const todayStr = ymd(TODAY);
+
+  for (let i = 0; i < startOffset; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    grid.appendChild(d);
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    const d = new Date(cur.getFullYear(), cur.getMonth(), day);
+    const k = ymd(d);
+    const div = document.createElement('div');
+    div.className = 'cal-day';
+    if (k === todayStr) div.classList.add('today');
+    let html = `<div class="cal-date-num">${day}</div>`;
+    const evs = byDay[k] || [];
+    const MAX = 4;
+    evs.slice(0, MAX).forEach(e => {
+      const cls = e.watched ? 'watched' : e.eventType;
+      html += `<div class="cal-event ${cls}" data-id="${e.id}" title="${e.name} (${e.ticker})">${e.ticker || e.name}</div>`;
+    });
+    if (evs.length > MAX) html += `<div class="cal-more">+${evs.length - MAX} more</div>`;
+    div.innerHTML = html;
+    grid.appendChild(div);
+  }
+
+  grid.querySelectorAll('[data-id]').forEach(el => {
+    el.onclick = () => openDetail(el.dataset.id);
+  });
+}
+
+// ================= Render =================
+function render() {
+  renderStats();
+  renderSidebar();
+  if (state.view === 'list') renderList();
+  else renderCalendar();
+}
+
+// ================= Modal: Add/Edit =================
+function openEdit(id) {
+  state.editingId = id;
+  const e = id ? state.events.find(x => x.id === id) : { sector: 'Tech', region: 'US', eventType: 'ER', dateType: 'C' };
+  document.getElementById('modalTitle').textContent = id ? 'Edit Event' : 'Add Event';
+  document.getElementById('fName').value = e.name || '';
+  document.getElementById('fTicker').value = e.ticker || '';
+  document.getElementById('fSector').value = e.sector || 'Tech';
+  document.getElementById('fRegion').value = e.region || 'US';
+  document.getElementById('fDate').value = e.date ? e.date.slice(0,10) : '';
+  document.getElementById('fTime').value = e.time || '';
+  document.getElementById('fEvent').value = e.eventType || 'ER';
+  document.getElementById('fStatus').value = e.dateType || 'C';
+  document.getElementById('fPeriod').value = e.period || '';
+  document.getElementById('fWebcast').value = e.webcast || '';
+  document.getElementById('fDesc').value = e.description || '';
+  document.getElementById('fTags').value = (e.tags || []).join(', ');
+  document.getElementById('fNotes').value = e.notes || '';
+  document.getElementById('modalEdit').classList.add('open');
+  document.getElementById('modalDetail').classList.remove('open');
+}
+function saveEdit() {
+  const name = document.getElementById('fName').value.trim();
+  const ticker = document.getElementById('fTicker').value.trim();
+  const date = document.getElementById('fDate').value;
+  if (!name || !ticker || !date) { alert('Name, Ticker, and Date are required'); return; }
+  const obj = {
+    name, ticker,
+    sector: document.getElementById('fSector').value,
+    region: document.getElementById('fRegion').value,
+    date: date + 'T' + (document.getElementById('fTime').value.match(/^\d/) ? document.getElementById('fTime').value + ':00' : '00:00:00'),
+    time: document.getElementById('fTime').value,
+    eventType: document.getElementById('fEvent').value,
+    dateType: document.getElementById('fStatus').value,
+    period: document.getElementById('fPeriod').value,
+    webcast: document.getElementById('fWebcast').value,
+    description: document.getElementById('fDesc').value,
+    tags: document.getElementById('fTags').value.split(',').map(t => t.trim()).filter(Boolean),
+    notes: document.getElementById('fNotes').value,
+  };
+  if (state.editingId) {
+    const idx = state.events.findIndex(x => x.id === state.editingId);
+    state.events[idx] = { ...state.events[idx], ...obj };
+    toast('Saved');
+  } else {
+    state.events.push({ id: uid(), watched: false, ...obj });
+    toast('Added');
+  }
+  state.editingId = null;
+  document.getElementById('modalEdit').classList.remove('open');
+  saveState();
+  render();
+}
+
+// ================= Modal: Detail =================
+function openDetail(id) {
+  state.currentDetailId = id;
+  const e = state.events.find(x => x.id === id);
+  if (!e) return;
+  document.getElementById('detailTitle').innerHTML = `${e.name} <span class="ticker" style="font-size:12px">${e.ticker}</span>`;
+  const body = document.getElementById('detailBody');
+  const rows = [
+    ['Date', `${fmtDate(e.date)} (${fmtWeekday(e.date)})`],
+    ['Time', e.time || '--'],
+    ['Event', `<span class="badge badge-${e.eventType}">${e.eventType === 'ER' ? 'Earnings Release' : 'Earnings Call'}</span>`],
+    ['Status', e.dateType ? ({C:'Confirmed',T:'Tentative',E:'Estimated'})[e.dateType] : '--'],
+    ['Sector', `<span class="badge sector-${(e.sector||'Other').replace(' ','.')}">${e.sector||''}</span>`],
+    ['Region', e.region || '--'],
+    ['Period', e.period || '--'],
+    ['Description', e.description || '--'],
+    ['Webcast', e.webcast ? `<a href="${e.webcast}" target="_blank">${e.webcast}</a>` : '--'],
+    ['Press Release', e.pressRelease ? `<a href="${e.pressRelease}" target="_blank">${e.pressRelease}</a>` : '--'],
+    ['Estimate', e.estimate != null ? e.estimate : '--'],
+    ['Actual', e.actual != null ? e.actual : '--'],
+    ['Sales Est', e.salesEstimate != null ? e.salesEstimate : '--'],
+    ['Domicile', e.domicile || e.country || '--'],
+    ['Tags', (e.tags || []).map(t => `<span class="tag tag-user">${t}</span>`).join(' ') || '<span style="color:var(--text-mute)">none</span>'],
+    ['Notes', e.notes || '<span style="color:var(--text-mute)">none</span>'],
+  ];
+  body.innerHTML = rows.map(([l,v]) => `<div class="detail-row"><div class="detail-label">${l}</div><div class="detail-val">${v}</div></div>`).join('');
+  document.getElementById('detailWatch').textContent = e.watched ? '★ Unwatch' : '☆ Watch';
+  document.getElementById('modalDetail').classList.add('open');
+}
+
+// ================= Wire up =================
+document.getElementById('search').oninput = (e) => { state.filters.search = e.target.value; render(); };
+document.getElementById('sortBy').onchange = (e) => {
+  const [k, d] = e.target.value.split('-');
+  state.sort = { key: k, dir: d };
+  render();
+};
+document.getElementById('dateFrom').onchange = (e) => { state.filters.dateFrom = e.target.value; render(); };
+document.getElementById('dateTo').onchange = (e) => { state.filters.dateTo = e.target.value; render(); };
+
+document.querySelectorAll('[data-event]').forEach(el => {
+  el.onclick = () => {
+    const v = el.dataset.event;
+    if (state.filters.events.has(v)) state.filters.events.delete(v); else state.filters.events.add(v);
+    render();
+  };
+});
+document.querySelectorAll('[data-status]').forEach(el => {
+  el.onclick = () => {
+    const v = el.dataset.status;
+    if (state.filters.statuses.has(v)) state.filters.statuses.delete(v); else state.filters.statuses.add(v);
+    render();
+  };
+});
+document.querySelectorAll('[data-quick]').forEach(el => {
+  el.onclick = () => {
+    const v = el.dataset.quick;
+    state.filters.quick = (state.filters.quick === v) ? null : v;
+    render();
+  };
+});
+
+document.querySelectorAll('.view-switch button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.view-switch button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.view = b.dataset.view;
+    document.getElementById('listView').style.display = state.view === 'list' ? 'block' : 'none';
+    document.getElementById('calendarView').style.display = state.view === 'calendar' ? 'block' : 'none';
+    document.getElementById('calNav').style.display = state.view === 'calendar' ? 'flex' : 'none';
+    render();
+  };
+});
+
+document.querySelectorAll('th[data-sort]').forEach(th => {
+  th.onclick = () => {
+    const k = th.dataset.sort;
+    if (state.sort.key === k) state.sort.dir = state.sort.dir === 'asc' ? 'desc' : 'asc';
+    else state.sort = { key: k, dir: 'asc' };
+    render();
+  };
+});
+
+document.getElementById('calPrev').onclick = () => { state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth()-1, 1); render(); };
+document.getElementById('calNext').onclick = () => { state.calDate = new Date(state.calDate.getFullYear(), state.calDate.getMonth()+1, 1); render(); };
+document.getElementById('calToday').onclick = () => { state.calDate = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1); render(); };
+
+document.getElementById('btnAdd').onclick = () => openEdit(null);
+document.getElementById('btnClear').onclick = () => {
+  state.filters = { search: '', sectors: new Set(), layers: new Set(), regions: new Set(), events: new Set(), statuses: new Set(), tags: new Set(), quick: null, dateFrom: '', dateTo: '' };
+  document.getElementById('search').value = '';
+  document.getElementById('dateFrom').value = '';
+  document.getElementById('dateTo').value = '';
+  render();
+};
+
+document.getElementById('btnExport').onclick = () => {
+  const data = filtered();
+  const headers = ['Date','Time','Ticker','Company','Sector','Region','Event','Status','Period','Tags','Notes','Webcast'];
+  const rows = data.map(e => [
+    e.date ? e.date.slice(0,10) : '', e.time||'', e.ticker||'', e.name||'',
+    e.sector||'', e.region||'', e.eventType||'', e.dateType||'', e.period||'',
+    (e.tags||[]).join('|'), (e.notes||'').replace(/\n/g,' '), e.webcast||''
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `earnings-${ymd(new Date())}.csv`;
+  a.click();
+  toast(`Exported ${data.length} rows`);
+};
+
+document.getElementById('btnReset').onclick = () => {
+  if (!confirm('Reset all data to original? Custom edits, tags, and notes will be lost.')) return;
+  localStorage.removeItem(LS_KEY);
+  loadState();
+  render();
+  toast('Reset to seed data');
+};
+
+document.getElementById('modalClose').onclick = () => document.getElementById('modalEdit').classList.remove('open');
+document.getElementById('modalCancel').onclick = () => document.getElementById('modalEdit').classList.remove('open');
+document.getElementById('modalSave').onclick = saveEdit;
+
+document.getElementById('detailClose').onclick = () => document.getElementById('modalDetail').classList.remove('open');
+document.getElementById('detailWatch').onclick = () => {
+  const e = state.events.find(x => x.id === state.currentDetailId);
+  if (!e) return;
+  e.watched = !e.watched; saveState(); render();
+  document.getElementById('detailWatch').textContent = e.watched ? '★ Unwatch' : '☆ Watch';
+  toast(e.watched ? 'Added to watch' : 'Removed from watch');
+};
+document.getElementById('detailEdit').onclick = () => openEdit(state.currentDetailId);
+document.getElementById('detailDelete').onclick = () => {
+  const e = state.events.find(x => x.id === state.currentDetailId);
+  if (!e) return;
+  if (!confirm(`Delete ${e.name}?`)) return;
+  state.events = state.events.filter(x => x.id !== state.currentDetailId);
+  saveState();
+  document.getElementById('modalDetail').classList.remove('open');
+  render();
+  toast('Deleted');
+};
+
+// Click modal bg to close
+document.querySelectorAll('.modal-bg').forEach(m => {
+  m.onclick = (ev) => { if (ev.target === m) m.classList.remove('open'); };
+});
+
+// ================= Boot =================
+loadState();
+render();
+</script>
+</body>
+</html>
